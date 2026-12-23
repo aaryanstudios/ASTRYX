@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090d1b"><meta name="description" content="ASTRYX — your personal AI workspace"><style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root{color-scheme:dark;--bg:#090d1b;--panel:rgba(19,27,49,.72);--line:rgba(174,194,255,.14);--text:#f4f6ff;--muted:#929db9;--purple:#9b8cff;--cyan:#67e4e5;--shadow:0 24px 80px #0005}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -20%,#28376a 0%,transparent 55%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden}.bg-orb{position:fixed;filter:blur(80px);opacity:.18;pointer-events:none;border-radius:50%;z-index:-1}.orb-a{width:280px;height:280px;background:#745cff;left:30%;top:15%}.orb-b{width:250px;height:250px;background:#20c9d0;right:5%;bottom:8%}.app-shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh;max-width:1600px;margin:auto;padding:18px;gap:18px}.glass{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(24px);box-shadow:var(--shadow)}.sidebar{border-radius:24px;padding:24px 16px;display:flex;flex-direction:column;min-height:calc(100vh - 36px)}.brand{display:flex;align-items:center;gap:11px;font:700 22px 'Space Grotesk';padding:0 8px 34px}.brand-mark,.welcome-icon{display:grid;place-items:center;background:linear-gradient(135deg,#9b8cff,#53d9df);color:#10172b;border-radius:13px;width:34px;height:34px;font-size:22px;box-shadow:0 5px 25px #8d83ff55}.accent{color:var(--cyan)}button{font:inherit;color:inherit;cursor:pointer}.new-chat{border:1px solid #9b8cff66;background:linear-gradient(110deg,#8975ff25,#55d9df12);border-radius:13px;padding:13px;text-align:left;font-weight:600}.side-label,.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);font-weight:700}.side-label{margin:30px 9px 12px}.nav{padding:12px;border:0;background:transparent;color:var(--muted);text-align:left;border-radius:10px;margin:2px 0}.nav span{margin-left:8px}.nav.active,.nav:hover{background:#9b8cff1c;color:var(--text)}.side-spacer{flex:1}.side-status{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:8px;padding:15px 7px;border-bottom:1px solid var(--line)}.status-dot{width:7px;height:7px;border-radius:50%;background:#5fe0a4;box-shadow:0 0 12px #5fe0a4}.profile{display:flex;align-items:center;gap:10px;padding:17px 5px 0;font-size:12px}.avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(135deg,#6d70cf,#43b9c5);font-weight:700}.profile small{display:block;color:var(--muted);margin-top:3px}.profile button{margin-left:auto;background:none;border:0;color:var(--muted);font-size:18px}.main{display:flex;flex-direction:column;min-height:calc(100vh - 36px);max-width:1050px;width:100%;margin:auto;padding:8px 30px 12px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 0 24px}.topbar h1{font:600 20px 'Space Grotesk';margin:5px 0}.top-actions{display:flex;align-items:center;gap:12px}.model-pill{font-size:12px;padding:9px 13px;border:1px solid var(--line);border-radius:30px;background:#ffffff08}.model-pill i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);margin-right:7px}.muted{color:var(--muted)}.icon-btn{border:1px solid var(--line);background:#ffffff08;border-radius:50%;width:36px;height:36px}.mobile-brand{display:none}.welcome{margin:auto auto 22px;width:100%;max-width:760px;text-align:center;padding-top:30px}.welcome-icon{width:52px;height:52px;border-radius:18px;margin:0 auto 24px;font-size:30px}.welcome h2{font:600 clamp(34px,5vw,54px)/1.12 'Space Grotesk';letter-spacing:-2px;margin:17px 0}.gradient-text{background:linear-gradient(90deg,#b0a3ff,#71e8e4);background-clip:text;color:transparent}.welcome p{color:var(--muted);font-size:14px;line-height:1.7}.suggestions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:35px;text-align:left}.suggestion{min-height:118px;padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;text-align:left;transition:.2s}.suggestion:hover{transform:translateY(-3px);border-color:#9b8cff88;background:#9b8cff13}.suggestion>span{display:block;color:var(--cyan);font-size:20px;margin-bottom:12px}.suggestion b{display:block;font-size:12px}.suggestion small{display:block;color:var(--muted);font-size:10px;margin-top:6px}.chat-area{width:100%;max-width:780px;margin:0 auto;flex:1;overflow:auto;padding:5px 0 18px;display:flex;flex-direction:column;gap:18px}.message{display:flex;gap:12px;max-width:100%;animation:rise .25s ease}.message.user{flex-direction:row-reverse}.message-icon{width:30px;height:30px;flex:0 0 30px;border-radius:10px;display:grid;place-items:center;background:#9b8cff25;color:var(--cyan)}.message.user .message-icon{background:#ffffff18;color:var(--text)}.bubble{max-width:min(690px,calc(100% - 44px));padding:13px 16px;border:1px solid var(--line);background:#ffffff08;border-radius:5px 16px 16px 16px;font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:#8878ff20;border-radius:16px 5px 16px 16px}.typing{color:var(--muted);font-size:13px;padding:10px}.composer{width:100%;max-width:780px;margin:12px auto 0;border-radius:18px;padding:12px 14px 10px}.composer textarea{width:100%;resize:none;border:0;outline:0;background:transparent;color:var(--text);font:14px/1.6 'DM Sans';max-height:180px;min-height:34px}.composer textarea::placeholder{color:#7f8aa8}.composer-bottom{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:10px}.kbd{border:1px solid var(--line);border-radius:4px;padding:2px 4px}.send-btn{width:34px;height:34px;border:0;border-radius:11px;background:linear-gradient(135deg,#a393ff,#60dce0);color:#10172b;font-size:23px;font-weight:700}.send-btn:disabled{opacity:.45}.disclaimer{text-align:center;color:#727e9b;font-size:10px;padding:10px}.settings{color:var(--text);border:1px solid var(--line);border-radius:20px;padding:25px;width:min(440px,calc(100% - 30px));background:#111a30}.settings::backdrop{background:#030611b8;backdrop-filter:blur(5px)}.settings h2{font:600 26px 'Space Grotesk'}.settings p{color:var(--muted);font-size:13px;line-height:1.6}.close{float:right;border:0;background:transparent;font-size:25px}.setting-row{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-size:13px}.tag{color:var(--cyan)}.small-btn{background:#ffffff12;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px}.hint{font-size:11px!important}.hint code{color:var(--cyan)}@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}body.light{color-scheme:light;--bg:#edf1ff;--panel:rgba(255,255,255,.78);--line:rgba(60,74,120,.16);--text:#17203b;--muted:#66718e;--shadow:0 24px 80px #46558a22;background:radial-gradient(ellipse at 50% -20%,#c8d2ff 0%,transparent 55%),var(--bg)}body.light .suggestion,body.light .bubble,body.light .composer{background:#ffffffa8}body.light .settings{background:#f8faff;color:#17203b}
+@media(max-width:800px){.app-shell{display:block;padding:0}.sidebar{position:fixed;z-index:5;left:-290px;top:10px;bottom:10px;width:260px;min-height:0;transition:left .25s}.sidebar.open{left:10px}.main{min-height:100vh;padding:12px 16px 8px}.mobile-brand{display:block;border:0;background:transparent;font-size:19px;margin-right:12px}.topbar{justify-content:flex-start}.top-actions{margin-left:auto}.model-pill{display:none}.welcome{padding-top:35px}.suggestions{grid-template-columns:repeat(2,1fr)}.suggestion{min-height:105px}.chat-area{min-height:20vh}.disclaimer{padding-bottom:8px}}@media(max-width:390px){.welcome h2{font-size:34px}.suggestions{gap:7px}.suggestion{padding:11px}}
+
+</style><title>ASTRYX — AI Assistant</title></head>
+<body><div class="bg-orb orb-a"></div><div class="bg-orb orb-b"></div><div class="app-shell">
+<aside class="sidebar glass"><div class="brand"><div class="brand-mark">✦</div><span>ASTRYX</span></div><button id="newChat" class="new-chat">＋ <span>New conversation</span></button><div class="side-label">WORKSPACE</div><button class="nav active">◈ <span>Assistant</span></button><button class="nav" id="historyBtn">◷ <span>Recent chats</span></button><div class="side-spacer"></div><div class="side-status"><span class="status-dot"></span><span id="connectionLabel">Local mode ready</span></div><div class="profile"><div class="avatar">U</div><div><b>Your workspace</b><small>Personal assistant</small></div><button id="settingsBtn" title="Settings">⚙</button></div></aside>
+<main class="main"><header class="topbar"><button class="mobile-brand" id="menuBtn">☰</button><div><div class="eyebrow">YOUR CREATIVE COPILOT</div><h1>AI Assistant</h1></div><div class="top-actions"><span class="model-pill"><i></i> ASTRYX <span class="muted">·</span> Smart</span><button class="icon-btn" id="themeBtn" title="Toggle theme">☼</button></div></header>
+<section class="welcome" id="welcome"><div class="welcome-icon">✦</div><div class="eyebrow">THINK. CREATE. EXPLORE.</div><h2>What can I help you<br><span class="gradient-text">create today?</span></h2><p>Ask questions, explore ideas, or turn a rough thought into something brilliant.</p>
+<div class="suggestions"><button class="suggestion" data-prompt="Explain quantum computing in simple terms."><span>◈</span><b>Explain something</b><small>Make complex topics simple</small></button><button class="suggestion" data-prompt="Give me five creative startup ideas for students."><span>✧</span><b>Brainstorm ideas</b><small>Explore fresh possibilities</small></button><button class="suggestion" data-prompt="Write a short, friendly project plan for building a website."><span>⌘</span><b>Write a plan</b><small>Organize your next project</small></button><button class="suggestion" data-prompt="Help me debug this JavaScript concept: explain common causes of a blank page."><span>⌁</span><b>Learn to code</b><small>Understand code step by step</small></button></div></section>
+<section class="chat-area" id="chatArea" aria-live="polite"></section>
+<form class="composer glass" id="chatForm"><textarea id="prompt" rows="1" placeholder="Message ASTRYX…" maxlength="6000" aria-label="Message"></textarea><div class="composer-bottom"><span><span class="kbd">↵</span> to send · <span class="kbd">Shift + ↵</span> for new line</span><button class="send-btn" id="sendBtn" type="submit" aria-label="Send message">↑</button></div></form><div class="disclaimer">ASTRYX uses AI and can make mistakes. Do not share passwords or private personal information.</div></main></div>
+<dialog id="settingsDialog" class="settings glass"><form method="dialog"><button class="close" aria-label="Close">×</button></form><div class="eyebrow">PREFERENCES</div><h2>Settings</h2><p>Connect your own AI service through the secure server configuration.</p><label class="setting-row"><span>API connection</span><span class="tag" id="apiState">Checking…</span></label><label class="setting-row"><span>Theme</span><button type="button" id="settingsTheme" class="small-btn">Toggle light / dark</button></label><p class="hint">Your API key belongs in the server’s <code>.env</code> file. Never paste secret keys into this page.</p></dialog>
+<script>
+// After deploying the backend, replace this with its HTTPS base URL (no trailing slash).
+// Example format: https://your-service.example.com
+const ASTRYX_API_BASE = "https://YOUR-BACKEND-URL";
+const $ = (selector) => document.querySelector(selector);
+const chatArea = $('#chatArea');
+const promptBox = $('#prompt');
+const form = $('#chatForm');
+let busy = false;
+let conversation = [];
+
+function addMessage(role, text) {
+  const el = document.createElement('div');
+  el.className = 'message ' + role;
+  const avatar = document.createElement('div');
+  avatar.className = 'message-icon';
+  avatar.textContent = role === 'user' ? 'U' : '✦';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  el.append(avatar, bubble);
+  chatArea.append(el);
+  chatArea.scrollTop = chatArea.scrollHeight;
+  return el;
+}
+
+function setConnection(text, connected) {
+  $('#connectionLabel').textContent = text;
+  $('#apiState').textContent = text;
+  $('#apiState').style.color = connected ? 'var(--cyan)' : '#f0bd75';
+}
+
+function configuredBase() {
+  const base = ASTRYX_API_BASE.trim().replace(/\/$/, '');
+  if (!base || base.includes('YOUR-BACKEND-URL')) return '';
+  return base;
+}
+
+async function checkBackend() {
+  const base = configuredBase();
+  if (!base) {
+    setConnection('Backend URL needed', false);
+    return;
+  }
+  try {
+    const response = await fetch(base + '/api/health', { method: 'GET' });
+    if (!response.ok) throw new Error('Backend is not responding');
+    const data = await response.json();
+    setConnection(data.aiConfigured ? 'AI connected' : 'API key not configured', Boolean(data.aiConfigured));
+  } catch (error) {
+    setConnection('Backend offline', false);
+  }
+}
+
+function explainError(status, body) {
+  const message = body && typeof body.error === 'string' ? body.error : '';
+  if (status === 429) return 'ASTRYX is receiving too many requests right now. Please try again in a minute.';
+  if (status === 503) return 'The AI service has not been configured by the site administrator yet.';
+  if (status === 502) return message || 'The AI service could not complete that request. Please try again.';
+  if (status === 403) return 'This website is not on the backend allowed-origin list.';
+  return message || 'The backend could not process that request. Please try again.';
+}
+
+async function send(message) {
+  const text = message.trim();
+  if (!text || busy) return;
+  $('#welcome').style.display = 'none';
+  addMessage('user', text);
+  conversation.push({ role: 'user', content: text });
+  promptBox.value = '';
+  promptBox.style.height = 'auto';
+  busy = true;
+  $('#sendBtn').disabled = true;
+  const typing = document.createElement('div');
+  typing.className = 'typing';
+  typing.textContent = 'ASTRYX is thinking…';
+  chatArea.append(typing);
+  chatArea.scrollTop = chatArea.scrollHeight;
+
+  try {
+    const base = configuredBase();
+    if (!base) throw new Error('Backend URL is not set yet. Deploy the backend, then paste its HTTPS URL into ASTRYX_API_BASE near the top of this script.');
+
+    const response = await fetch(base + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: conversation.slice(-12) })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(explainError(response.status, data));
+    if (typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('The AI returned an empty response. Please try again.');
+
+    addMessage('assistant', data.reply.trim());
+    conversation.push({ role: 'assistant', content: data.reply.trim() });
+    if (conversation.length > 12) conversation = conversation.slice(-12);
+  } catch (error) {
+    addMessage('assistant', error.message || 'Could not reach the ASTRYX backend. Please try again.');
+  } finally {
+    typing.remove();
+    busy = false;
+    $('#sendBtn').disabled = false;
+    promptBox.focus();
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  send(promptBox.value);
+});
+promptBox.addEventListener('input', () => {
+  promptBox.style.height = 'auto';
+  promptBox.style.height = Math.min(promptBox.scrollHeight, 180) + 'px';
+});
+promptBox.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    send(promptBox.value);
+  }
+});
+document.querySelectorAll('[data-prompt]').forEach((button) => {
+  button.addEventListener('click', () => send(button.dataset.prompt));
+});
+
+$('#newChat').addEventListener('click', () => {
+  conversation = [];
+  chatArea.innerHTML = '';
+  $('#welcome').style.display = 'block';
+  promptBox.focus();
+});
+$('#settingsBtn').addEventListener('click', () => $('#settingsDialog').showModal());
+const toggleTheme = () => document.body.classList.toggle('light');
+$('#settingsTheme').addEventListener('click', toggleTheme);
+$('#themeBtn').addEventListener('click', toggleTheme);
+$('#menuBtn').addEventListener('click', () => document.querySelector('.sidebar').classList.toggle('open'));
+$('#historyBtn').addEventListener('click', () => {
+  alert(conversation.length ? 'Your current conversation is shown in the chat area. Chat history is kept only in this page session.' : 'No conversation in this session yet.');
+});
+
+checkBackend();
+</script></body></html>
